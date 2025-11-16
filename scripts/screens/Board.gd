@@ -9,9 +9,9 @@ const FAR_ABOVE: int = -400
 
 @onready var deck_choice := $CanvasLayer/DeckChoice as DeckChoice
 @onready var shuffle_hand := $CanvasLayer/ShuffleHand as ShuffleHand
-@onready var board_parts := $BoardParts as Node2D
-@onready var reserve := $BoardParts/Reserve as Reserve
-@onready var enemy_reserve := $BoardParts/EnemyReserve as Reserve
+@onready var board_parts := $OldBoardParts as Node2D
+@onready var reserve := $OldBoardParts/Reserve as Reserve
+@onready var enemy_reserve := $OldBoardParts/EnemyReserve as Reserve
 
 @onready var turn_menu := $CanvasLayer/TurnMenu as TurnMenu
 @onready var instructions := $CanvasLayer/Instruction as Instruction

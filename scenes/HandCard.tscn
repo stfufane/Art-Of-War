@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://b75xjsir0spi6"]
+
+[ext_resource type="Texture2D" uid="uid://clibclc4fk8pd" path="res://resources/cards/guard.png" id="1_normi"]
+[ext_resource type="Script" uid="uid://cyc6wessoqs4s" path="res://scripts/scenes/HandCard.gd" id="1_oaj4k"]
+
+[sub_resource type="Animation" id="Animation_oaj4k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Card:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Card:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_26hcu"]
+resource_name = "wobble"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Card:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.01, 1.01), Vector2(1, 1), Vector2(0.99, 0.99), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Card:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6, 0.8000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.017453292, 0.0, -0.017453292, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gra7j"]
+_data = {
+&"RESET": SubResource("Animation_oaj4k"),
+&"wobble": SubResource("Animation_26hcu")
+}
+
+[node name="HandCard" type="Control" unique_id=972641063]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_oaj4k")
+
+[node name="Card" type="TextureRect" parent="." unique_id=1139082975]
+layout_mode = 0
+offset_left = -51.59224
+offset_top = -30.322786
+offset_right = 351.40778
+offset_bottom = 332.67722
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_normi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1602058100]
+libraries = {
+&"": SubResource("AnimationLibrary_gra7j")
+}

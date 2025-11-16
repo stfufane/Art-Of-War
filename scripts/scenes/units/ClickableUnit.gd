@@ -1,4 +1,4 @@
-class_name ClickableUnit extends Control
+@abstract class_name ClickableUnit extends Control
 
 @export var unit: Unit
 
@@ -7,11 +7,10 @@ class_name ClickableUnit extends Control
 var side: Board.ESide = Board.ESide.PLAYER
 
 func _ready() -> void:
-	tiltable.unit = unit
-	if side == Board.ESide.ENEMY:
-		tiltable.h_flip()
-	gui_input.connect(_on_gui_input)
+    tiltable.unit = unit
+    if side == Board.ESide.ENEMY:
+        tiltable.h_flip()
+    gui_input.connect(_on_gui_input)
 
-
-func _on_gui_input(_event: InputEvent) -> void:
-	pass
+@abstract
+func _on_gui_input(_event: InputEvent) -> void

@@ -1,76 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://4xuy7wjmcpu8"]
+[gd_scene load_steps=3 format=3 uid="uid://bqo5rkgakam05"]
 
-[ext_resource type="Script" uid="uid://bk47ybm50hflp" path="res://scripts/scenes/Hand.gd" id="1_oyfmt"]
-[ext_resource type="Texture2D" uid="uid://t70abbdmuja1" path="res://resources/graphics/elementCircle.png" id="2_6grt8"]
-[ext_resource type="Texture2D" uid="uid://ddfspy6y531eo" path="res://resources/graphics/elementCross.png" id="3_1i5wa"]
+[ext_resource type="Script" uid="uid://dxfdm060tku25" path="res://scripts/scenes/Hand.gd" id="1_oym42"]
+[ext_resource type="Texture2D" uid="uid://coo37mmbk08uo" path="res://resources/graphics/hand_deck.png" id="1_vchyo"]
 
-[node name="Hand" type="Node2D"]
-scale = Vector2(2, 2)
-script = ExtResource("1_oyfmt")
+[node name="Hand" type="Control" unique_id=117183837]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oym42")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-texture_filter = 1
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_6grt8")
+[node name="Deck" type="TextureRect" parent="." unique_id=1461829960]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 608.0
+offset_right = 960.0
+offset_bottom = 688.0
+texture = ExtResource("1_vchyo")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="TextureRect2" type="TextureRect" parent="."]
-texture_filter = 1
-offset_top = 40.0
-offset_right = 40.0
-offset_bottom = 80.0
-texture = ExtResource("2_6grt8")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="TextureRect3" type="TextureRect" parent="."]
-texture_filter = 1
-offset_top = 80.0
-offset_right = 40.0
-offset_bottom = 120.0
-texture = ExtResource("2_6grt8")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="TextureRect4" type="TextureRect" parent="."]
-texture_filter = 1
-offset_top = 120.0
-offset_right = 40.0
-offset_bottom = 160.0
-texture = ExtResource("2_6grt8")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="TextureRect5" type="TextureRect" parent="."]
-texture_filter = 1
-offset_top = 160.0
-offset_right = 40.0
-offset_bottom = 200.0
-texture = ExtResource("2_6grt8")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="TextureRect6" type="TextureRect" parent="."]
-texture_filter = 1
-offset_top = 200.0
-offset_right = 40.0
-offset_bottom = 240.0
-texture = ExtResource("3_1i5wa")
-expand_mode = 1
-stretch_mode = 4
-
-[node name="UnitsContainer" type="VBoxContainer" parent="."]
-offset_right = 40.0
-offset_bottom = 240.0
-theme_override_constants/separation = 0
-
-[node name="Button" type="Button" parent="."]
-visible = false
-offset_left = 96.0
-offset_top = 88.0
-offset_right = 137.0
-offset_bottom = 119.0
-scale = Vector2(0.5, 0.5)
-text = "Test"
+[node name="CardContainer" type="Control" parent="." unique_id=1682078317]
+anchors_preset = 0
+offset_left = 287.0
+offset_top = 489.0
+offset_right = 909.0
+offset_bottom = 640.0
